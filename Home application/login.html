@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Login & Register</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Your existing CSS only -->
+  <link href="styles.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+  <h1>Home Application</h1>
+  <nav>
+    <ul type="none">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html">Logout</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="account-page">
+    <div class="container">
+      <div class="row">
+
+        <div>
+          <img src="asserts/images/1bhk1.jpeg" width="100%">
+        </div>
+
+        <div class="col-2">
+          <div class="form-container">
+
+            <div class="form-btn">
+              <span onclick="login()">Login</span>
+              <span onclick="register()">Register</span>
+              <hr id="indicator">
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginform">
+              <input type="text" placeholder="Username"><br>
+              <input type="password" placeholder="Password">
+              <button type="submit" class="btn">Login</button>
+              <a href="changepass.html">Forgot password</a>
+            </form>
+
+            <!-- Register Form -->
+            <form id="regform">
+              <input type="text" placeholder="Username"><br>
+              <input type="email" placeholder="Email"><br>
+              <input type="password" placeholder="Password"><br>
+              <button type="submit" class="btn">Register</button>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>© 2025 Home Application. All Rights Reserved.</p>
+  <p>Contact: +91 98765 43210 | Email: support@homeapplication.com</p>
+</footer>
+
+<script>
+  var loginform = document.getElementById("loginform");
+  var regform = document.getElementById("regform");
+  var indicator = document.getElementById("indicator");
+
+  /* Toggle Forms */
+  function register() {
+    loginform.style.transform = "translateX(-100%)";
+    regform.style.transform = "translateX(0)";
+    indicator.style.left = "50%";
+  }
+
+  function login() {
+    loginform.style.transform = "translateX(0)";
+    regform.style.transform = "translateX(100%)";
+    indicator.style.left = "0";
+  }
+
+  /* Login Validation */
+  loginform.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    var username = loginform.querySelector('input[type="text"]').value.trim();
+    var password = loginform.querySelector('input[type="password"]').value.trim();
+
+    if (username === "" || password === "") {
+      alert("Please fill all login fields");
+      return;
+    }
+
+    if (password.length < 6) {
+      alert("Password must be at least 6 characters");
+      return;
+    }
+
+    alert("Login successful");
+    loginform.reset();
+  });
+
+  /* Register Validation */
+  regform.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    var username = regform.querySelector('input[type="text"]').value.trim();
+    var email = regform.querySelector('input[type="email"]').value.trim();
+    var password = regform.querySelector('input[type="password"]').value.trim();
+
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (username === "" || email === "" || password === "") {
+      alert("All fields are required");
+      return;
+    }
+
+    if (!emailPattern.test(email)) {
+      alert("Enter a valid email address");
+      return;
+    }
+
+    if (password.length < 6) {
+      alert("Password must be at least 6 characters");
+      return;
+    }
+
+    alert("Registration successful");
+    regform.reset();
+    login(); // switch to login
+  });
+</script>
+
+</body>
+</html>

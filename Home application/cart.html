@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Cart</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+  <h1>Your Cart</h1>
+  <nav>
+    <ul type="none">
+      <li><a href="index.html">Home</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <div id="cartItems"></div>
+  <h2 id="total"></h2>
+  <button onclick="clearCart()" id="btn">Clear Cart</button>
+</main>
+<footer class="foot">
+  <p>© 2025 Home Application. All Rights Reserved.</p>
+  <p>Contact: +91 98765 43210 | Email: support@homeapplication.com</p>
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let cartItemsDiv = document.getElementById("cartItems");
+let totalDiv = document.getElementById("total");
+
+let totalPrice = 0;
+
+if (cart.length === 0) {
+  cartItemsDiv.innerHTML = "<p>Your cart is empty</p>";
+} else {
+  cart.forEach((item, index) => {
+    totalPrice += item.price * item.quantity;
+
+    cartItemsDiv.innerHTML += `
+      <div class="col">
+        <img src="${item.image}" width="200">
+        <p>
+          ${item.description}<br>
+          <strong>₹${item.price}</strong><br>
+          Quantity: ${item.quantity}
+        </p>
+        <button onclick="removeItem(${index})" id="btn">Remove</button>
+      </div>
+    `;
+  });
+}
+
+totalDiv.innerText = "Total Price: ₹" + totalPrice;
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  location.reload();
+}
+
+function clearCart() {
+  localStorage.removeItem("cart");
+  location.reload();
+}
+</script>
+
+</body>
+</html>

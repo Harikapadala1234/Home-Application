@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title></title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <h1>Home Application</h1>
+    <nav>
+      <ul type="none">
+        <li><a href="#about">About</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="menu.html">Menu</a></li>
+         <li><a href="login.html">Login</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="slider">
+  <div class="Wallpapers">
+    <div class="img"><img src="asserts/images/frontimage.jpg"></div>
+    <div class="img"><img src="asserts/images/image1.jpeg"></div>
+    <div class="img"><img src="asserts/images/image2.jpeg"></div>
+    <div class="img"><img src="asserts/images/image3.jpeg"></div>
+  </div>
+</div>
+
+  <main>
+    <div class="room">
+      <h2 align="center">Rooms</h2>
+      <div class="row">
+        <div class="col">
+          <img src="asserts/images/1bhk1.jpeg">
+        </div>
+        <div class="col">
+          <img src="asserts/images/2bhk1.jpeg">
+        </div>
+        <div class="col">
+          <img src="asserts/images/3bhk1.jpeg">
+        </div>
+        <div class="col">
+          <img src="asserts/images/1bhk1.jpeg ">
+        </div>
+      </div>
+      <br><br>
+      <div class="row">
+        <div class="col">
+          <img src="asserts/images/1bhk1.jpeg">
+        </div>
+        <div class="col">
+          <img src="asserts/images/2bhk1.jpeg">
+        </div>
+        <div class="col">
+          <img src="asserts/images/3bhk1.jpeg">
+        </div>
+        <div class="col">
+          <img src="asserts/images/1bhk1.jpeg ">
+        </div>
+      </div>
+    </div>
+    <div class="services">
+      <h2>Services</h2>
+      <div class="row1">
+        <div class="col">
+          <img src="asserts/icons/HomeMaintainance.png" alt="Home Maintenance">
+          <h4>Home Maintenance</h4>
+          <p>
+            We provide regular home maintenance services to keep your house safe
+            and well maintained. Our service ensures quick and reliable support
+            for all basic home needs.
+          </p>
+        </div>
+
+        <div class="col">
+          <img src="asserts/icons/cleaning.png" alt="Cleaning Service">
+          <h4>Cleaning Services</h4>
+          <p>
+            Our cleaning services help maintain a clean and healthy living
+            environment. We offer efficient and affordable cleaning solutions
+            for your home.
+          </p>
+        </div>
+
+        <div class="col">
+          <img src="asserts/icons/HomeSecurity.png" alt="Security Service">
+          <h4>Home Security</h4>
+          <p>
+            Home security services ensure the safety of your house and family.
+            We provide reliable monitoring and protection solutions for peace of mind.
+          </p>
+        </div>
+
+        <div class="col">
+          <img src="asserts/icons/availabilty.png" alt="Support Service">
+          <h4>24/7 Support</h4>
+          <p>
+            Our support team is available 24/7 to assist you with any issues or
+            queries. We ensure fast response and customer satisfaction at all times.
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="about" id="about">
+      <h2 align="center">About</h2>
+      <p>This Home Application is created to make home-related tasks simple and easy to use. It provides a clean and
+        user-friendly interface so users can access information without any difficulty.</p>
+      <p>The application is designed using HTML and CSS with a responsive layout that works well on all devices. Our aim
+        is to offer a simple, attractive, and efficient home application for everyday use.</p>
+    </div>
+    <div class="about" id="contact" id="about">
+      <h2 align="center">Contact</h2>
+      <p>Contact: +91 98765 43210 |Email:[support@homeapplication.com]</p>
+      <p>Business Hours:Monday to Saturday, 9:00 AM – 6:00 PM</p>
+    </div>
+</main>
+<footer class="foot">
+  <p>© 2025 Home Application. All Rights Reserved.</p>
+  <p>Contact: +91 98765 43210 | Email: support@homeapplication.com</p>
+</footer>
+ <script>
+  
+  // 2. Dynamic copyright year
+  const footer = document.querySelector('footer.foot p:first-child');
+  const currentYear = new Date().getFullYear();
+  footer.textContent = `© ${currentYear} Home Application. All Rights Reserved.`;
+
+  // 3. Optional: Image hover zoom effect
+  const images = document.querySelectorAll('.room .col img, .services .col img');
+  images.forEach(img => {
+    img.addEventListener('mouseenter', () => {
+      img.style.transform = 'scale(1.05)';
+      img.style.transition = 'transform 0.4s';
+    });
+    img.addEventListener('mouseleave', () => {
+      img.style.transform = 'scale(1)';
+    });
+  });
+</script>
+
+</body>
+
+</html>

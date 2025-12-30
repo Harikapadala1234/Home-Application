@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Rooms</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="style.css" rel="stylesheet">
+  <style>
+    @keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.col p strong {
+  color: #27ae60;
+  font-size: 16px;
+}
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Menu</h1>
+  <nav>
+    <ul type="none">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Breakfast.html">Breakfast</a></li>
+      <li><a href="Lunch.html">Lunch</a></li>
+      <li><a href="Dinner.html">Dinner</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="room">
+
+    <!-- BREAKFAST -->
+    <h2>Dinner</h2>
+    <div class="row">
+      <div class="col">
+        <img src="asserts/images/chapati&vegcurry.jpeg">
+        <p>Chapati & Vegetable Curry-Soft chapatis served with fresh vegetable curry. Light and healthy.<br><strong>₹80</strong></p>
+            <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/jeerarice.jpeg">
+        <p>Jeera Rice & Dal-Mild cumin-flavored rice with dal. Perfect for a calm dinner.<br><strong>₹90</strong></p>
+            <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/vegnoodles.jpeg">
+        <p>Veg Noodles-Stir-fried noodles with vegetables and sauces. Light and filling.<br><strong>₹90</strong></p>
+            <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/chickencurry&rotti.jpeg">
+        <p>Chicken Curry & Roti-Spicy chicken curry served with rotis. Flavorful dinner option.<br><strong>₹130</strong></p>
+            <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+    </div>
+<br><br>
+    <!-- LUNCH -->
+   
+    <div class="row">
+      <div class="col">
+        <img src="asserts/images/pannerbuttermasala.jpeg">
+        <p>Paneer Butter Masala & Naan-Creamy paneer curry with soft naan. Rich and delicious.<br><strong>₹150</strong></p>
+            <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/vegkhichdi.jpeg">
+        <p>Vegetable Khichdi-Rice and lentils cooked together with vegetables. Healthy comfort food.<br><strong>₹70</strong></p>
+            <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/eggfriedrice.jpeg">
+        <p>Egg Fried Rice-Fried rice tossed with eggs and spices. Quick and protein-rich.<br><strong>₹100</strong></p>
+            <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/tomatosoup&bread.jpeg">
+        <p>Tomato Soup & Bread-Warm tomato soup with bread slices. Light and soothing.<br><strong>₹60</strong></p>
+            <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+    </div>
+<br><br>
+    <!-- DINNER -->
+  
+    <div class="row">
+      <div class="col">
+        <img src="asserts/images/dosa.jpeg">
+        <p>Dosa & Chutney-Crispy dosa with coconut chutney. Simple and tasty dinner.<br><strong>₹50</strong></p>
+            <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/vegetablerice.jpeg">
+        <p>Vegetable Pulao-Mildly spiced rice cooked with vegetables. Light yet flavorful.<br><strong>₹80</strong></p>
+            <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/fishfry.jpeg">
+        <p>Fish Curry & Rice-Fresh fish cooked in spicy curry served with rice. Coastal favorite.<br><strong>₹150</strong></p>
+            <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/chapati&vegcurry.jpeg">
+        <p>
+curry & Chapati-Chapati served with fresh vegetable curry . Very light and easy to digest.<br><strong>₹50</strong></p>
+         <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+<br><br>
+
+<footer class="foot">
+  <p>© 2025 Home Application. All Rights Reserved.</p>
+  <p>Contact: +91 98765 43210 | Email: support@homeapplication.com</p>
+</footer>
+
+<script src="script.js">
+  // Select all room images
+const images = document.querySelectorAll(".col img");
+
+images.forEach(image => {
+  image.addEventListener("click", () => {
+
+    // Create overlay
+    const overlay = document.createElement("div");
+    overlay.style.position = "fixed";
+    overlay.style.top = "0";
+    overlay.style.left = "0";
+    overlay.style.width = "100%";
+    overlay.style.height = "100%";
+    overlay.style.background = "rgba(0, 0, 0, 0.85)";
+    overlay.style.display = "flex";
+    overlay.style.alignItems = "center";
+    overlay.style.justifyContent = "center";
+    overlay.style.zIndex = "1000";
+    overlay.style.animation = "fadeIn 0.3s ease";
+
+    // Create enlarged image
+    const bigImage = document.createElement("img");
+    bigImage.src = image.src;
+    bigImage.style.maxWidth = "90%";
+    bigImage.style.maxHeight = "90%";
+    bigImage.style.borderRadius = "10px";
+    bigImage.style.boxShadow = "0 0 25px #fff";
+
+    overlay.appendChild(bigImage);
+    document.body.appendChild(overlay);
+
+    // Close on click
+    overlay.addEventListener("click", () => {
+      overlay.remove();
+    });
+
+    // Close on ESC key
+    document.addEventListener("keydown", function escClose(e) {
+      if (e.key === "Escape") {
+        overlay.remove();
+        document.removeEventListener("keydown", escClose);
+      }
+    });
+  });
+});
+
+/* ADD TO CART */
+function addToCart() {
+  const button = document.activeElement;
+  const col = button.closest(".col");
+
+  const description = col.querySelector("p").childNodes[0].textContent.trim();
+  const price = parseInt(col.querySelector("strong").innerText.replace("₹", ""));
+  const image = col.querySelector("img").src;
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let item = cart.find(i => i.description === description);
+  if (item) {
+    item.quantity += 1;
+  } else {
+    cart.push({ description, price, image, quantity: 1 });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("Room added to cart 🛒");
+}
+</script>
+</body>
+</html>

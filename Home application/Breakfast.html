@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Rooms</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="style.css" rel="stylesheet">
+  <style>
+    @keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.col p strong {
+  color: #27ae60;
+  font-size: 16px;
+}
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Menu</h1>
+  <nav>
+    <ul type="none">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Breakfast.html">Breakfast</a></li>
+      <li><a href="Lunch.html">Lunch</a></li>
+      <li><a href="Dinner.html">Dinner</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="room">
+
+    <!-- BREAKFAST -->
+    <h2>Breakfast</h2>
+    <div class="row">
+      <div class="col">
+        <img src="asserts/images/idli.jpeg">
+        <p>Idli & Sambar-Soft steamed rice cakes served with hot sambar and coconut chutney. Light, healthy, and easy to digest.<br><strong>₹40</strong></p>
+          <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/dosa.jpeg">
+        <p>Masala Dosa-Masala DosaCrispy dosa filled with spiced potato masala, served with chutney and sambar. A South Indian favorite.<br><strong>₹60</strong></p>
+          <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/umpa.jpeg">
+        <p>Upma-A warm semolina dish cooked with vegetables and mild spices. Perfect for a filling breakfast.<br><strong>₹35</strong></p>
+          <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/poori.jpg">
+        <p>Poori & Potato Curry-Deep-fried poori served with mildly spiced potato curry. A classic comfort meal.<br><strong>₹50</strong></p>
+          <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+    </div>
+<br><br>
+    <!-- LUNCH -->
+
+    <div class="row">
+      <div class="col">
+        <img src="asserts/images/vada.jpeg">
+        <p>Vada & Sambar-Poori & Potato Curry-Crispy lentil fritters soaked in flavorful sambar. Crunchy outside, soft inside.<br><strong>₹40</strong></p>
+          <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/breadamlet.jpeg">
+        <p>Bread Omelette-Fresh bread slices cooked with a fluffy omelette, onions, and spices. Quick and protein-rich.<br><strong>₹45</strong></p>
+          <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/pongal.jpeg">
+        <p>Pongal-A traditional rice and dal dish seasoned with pepper and ghee. Healthy and satisfying.<br><strong>₹50</strong></p>
+          <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/paratha.jpeg">
+        <p>Paratha with Curd-Soft paratha served with fresh curd and pickle. Filling and tasty.<br><strong>₹55</strong></p>
+          <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+    </div>
+<br><br>
+    <!-- DINNER -->
+
+    <div class="row">
+      <div class="col">
+        <img src="asserts/images/sandwich.jpeg">
+        <p>Vegetable Sandwich-Fresh vegetables layered between bread slices with mild seasoning. Light and nutritious.<br><strong>₹40</strong></p>
+          <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/uttampam.jpeg">
+        <p>Uttapam-hick dosa topped with onions and vegetables, served with chutney. Soft and flavorful<br><strong>₹60</strong></p>
+          <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/corn.jpeg">
+        <p>Cornflakes with Milk-Crunchy cornflakes served with cold milk. A quick and healthy choice.<br><strong>₹35</strong></p>
+          <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/1bhk1.jpeg">
+        <p>Fruit Bowl-Fresh seasonal fruits cut and served chilled. Rich in vitamins and energy.<br><strong>₹45</strong></p>
+          <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<br><br>
+<footer class="foot">
+  <p>© 2025 Home Application. All Rights Reserved.</p>
+  <p>Contact: +91 98765 43210 | Email: support@homeapplication.com</p>
+</footer>
+
+<script src="script.js">
+  // Select all room images
+const images = document.querySelectorAll(".col img");
+
+images.forEach(image => {
+  image.addEventListener("click", () => {
+
+    // Create overlay
+    const overlay = document.createElement("div");
+    overlay.style.position = "fixed";
+    overlay.style.top = "0";
+    overlay.style.left = "0";
+    overlay.style.width = "100%";
+    overlay.style.height = "100%";
+    overlay.style.background = "rgba(0, 0, 0, 0.85)";
+    overlay.style.display = "flex";
+    overlay.style.alignItems = "center";
+    overlay.style.justifyContent = "center";
+    overlay.style.zIndex = "1000";
+    overlay.style.animation = "fadeIn 0.3s ease";
+
+    // Create enlarged image
+    const bigImage = document.createElement("img");
+    bigImage.src = image.src;
+    bigImage.style.maxWidth = "90%";
+    bigImage.style.maxHeight = "90%";
+    bigImage.style.borderRadius = "10px";
+    bigImage.style.boxShadow = "0 0 25px #fff";
+
+    overlay.appendChild(bigImage);
+    document.body.appendChild(overlay);
+
+    // Close on click
+    overlay.addEventListener("click", () => {
+      overlay.remove();
+    });
+
+    // Close on ESC key
+    document.addEventListener("keydown", function escClose(e) {
+      if (e.key === "Escape") {
+        overlay.remove();
+        document.removeEventListener("keydown", escClose);
+      }
+    });
+  });
+});
+
+/* ADD TO CART */
+function addToCart() {
+  const button = document.activeElement;
+  const col = button.closest(".col");
+
+  const description = col.querySelector("p").childNodes[0].textContent.trim();
+  const price = parseInt(col.querySelector("strong").innerText.replace("₹", ""));
+  const image = col.querySelector("img").src;
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let item = cart.find(i => i.description === description);
+  if (item) {
+    item.quantity += 1;
+  } else {
+    cart.push({ description, price, image, quantity: 1 });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("Room added to cart 🛒");
+}
+</script>
+</body>
+</html>

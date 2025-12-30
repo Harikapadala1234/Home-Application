@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Rooms</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="style.css" rel="stylesheet">
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Rooms</h1>
+  <nav>
+    <ul type="none">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="1BHK.html">1BHK</a></li>
+      <li><a href="2BHK.html">2BHK</a></li>
+      <li><a href="3BHK.html">3BHK</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="room">
+
+    <h2>1BHK</h2>
+    <div class="row">
+      <div class="col">
+        <img src="asserts/images/1bhk1.jpeg">
+        <p>Spacious 1BHK with modern interiors, ideal for working professionals.<br><strong>₹3000</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+
+      <div class="col">
+        <img src="asserts/images/2bhk1.jpeg">
+        <p>Well-ventilated 1BHK with natural lighting and modular kitchen.<br><strong>₹3500</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+
+      <div class="col">
+        <img src="asserts/images/3bhk1.jpeg">
+        <p>Affordable 1BHK located near public transport and shopping areas.<br><strong>₹4000</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <p>© 2025 Home Application. All Rights Reserved.</p>
+  <p>Contact: +91 98765 43210 | Email: support@homeapplication.com</p>
+</footer>
+
+<script>
+/* IMAGE POPUP */
+document.querySelectorAll(".col img").forEach(img => {
+  img.addEventListener("click", () => {
+    const overlay = document.createElement("div");
+    overlay.style.position = "fixed";
+    overlay.style.top = "0";
+    overlay.style.left = "0";
+    overlay.style.width = "100%";
+    overlay.style.height = "100%";
+    overlay.style.background = "rgba(0,0,0,0.85)";
+    overlay.style.display = "flex";
+    overlay.style.alignItems = "center";
+    overlay.style.justifyContent = "center";
+    overlay.style.zIndex = "1000";
+    overlay.style.animation = "fadeIn 0.3s ease";
+
+    const bigImg = document.createElement("img");
+    bigImg.src = img.src;
+    bigImg.style.maxWidth = "90%";
+    bigImg.style.maxHeight = "90%";
+
+    overlay.appendChild(bigImg);
+    document.body.appendChild(overlay);
+
+    overlay.onclick = () => overlay.remove();
+  });
+});
+
+/* ADD TO CART */
+function addToCart() {
+  const button = document.activeElement;
+  const col = button.closest(".col");
+
+  const description = col.querySelector("p").childNodes[0].textContent.trim();
+  const price = parseInt(col.querySelector("strong").innerText.replace("₹", ""));
+  const image = col.querySelector("img").src;
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let item = cart.find(i => i.description === description);
+  if (item) {
+    item.quantity += 1;
+  } else {
+    cart.push({ description, price, image, quantity: 1 });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("Room added to cart 🛒");
+}
+</script>
+
+</body>
+</html>

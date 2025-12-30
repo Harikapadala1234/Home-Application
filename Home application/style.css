@@ -1,0 +1,328 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Header styling */
+header {
+    background-color: pink;
+    padding: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.slider {
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+}
+
+.Wallpapers {
+  display: flex;
+  width: 400%;
+  animation: slide 12s infinite;
+}
+
+.img {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.img img {
+  width: 25%;
+  height: 500px;
+  object-fit: cover;
+}
+
+/* One image per slide */
+@keyframes slide {
+  0%   { transform: translateX(0%); }
+  25%  { transform: translateX(0%); }
+
+  30%  { transform: translateX(-100%); }
+  50%  { transform: translateX(-100%); }
+
+  55%  { transform: translateX(-200%); }
+  75%  { transform: translateX(-200%); }
+
+  80%  { transform: translateX(-300%); }
+  100% { transform: translateX(-300%); }
+}
+
+
+/* Navigation styling */
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+ul li {
+    float: left;
+}
+
+ul li a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #050505;
+    font-weight: bold;
+}
+
+ul li a:hover {
+    background-color: #ddd;
+    border-radius: 4px;
+}
+.room h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #333;
+  text-align: center;
+  position: relative;
+}
+
+/* Underline for h2 */
+.room h2::after {
+  content: "";
+  width: 80px;
+  height: 3px;
+  background-color: #007bff;
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+}
+.row {
+  display: flex;
+}
+
+.col {
+  flex: 1;
+  padding: 10px;
+}
+
+/* Image styling */
+.col img {
+  width: 100%;
+  height: 200px;              /* same height for all images */
+  object-fit: cover;          /* prevents image stretching */
+  border-radius: 10px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+/* Hover effect on each image */
+.col img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+.about {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 30px;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.about h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #333;
+  text-align: center;
+  position: relative;
+}
+
+/* Underline for h2 */
+.about h2::after {
+  content: "";
+  width: 80px;
+  height: 3px;
+  background-color: #007bff;
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+}
+
+.about p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555;
+  text-align: justify;
+  margin-bottom: 15px;
+}
+.services {
+  max-width: 1200px;
+  margin: 70px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Services heading */
+.services h2 {
+  font-size: 28px;
+  margin-bottom: 40px;
+  color: #333;
+  position: relative;
+}
+
+/* underline */
+.services h2::after {
+  content: "";
+  width: 80px;
+  height: 3px;
+  background-color: #007bff;
+  display: block;
+  margin: 10px auto;
+}
+
+/* Row */
+.row1 {
+  display: flex;
+  gap: 20px;
+}
+
+/* Column / Card */
+.col {
+  flex: 1;
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Image */
+.col img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Service title */
+.col h4 {
+  margin: 15px 0 10px;
+  font-size: 18px;
+  color: #222;
+}
+
+/* Service text */
+.col p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Hover effect */
+.col:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .row1 {
+    flex-direction: column;
+  }
+}
+
+.foot {
+  background-color: lab(53.72% 88.79 -57.73 / 0.67);
+  position: relative;
+  color: #fff;
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 14px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.foot p {
+  margin: 5px 0;
+}
+
+/*---Add to card*/
+#btn {
+  background-color: #28a745;   /* Green color */
+  color: white;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+#btn:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+
+/* Click effect */
+#btn:active {
+  transform: scale(0.95);
+}
+
+/* Focus outline remove */
+#btn:focus {
+  outline: none;
+}
+/* =======================
+   CART PAGE STYLES
+   ======================= */
+
+/* Container holding all cart items */
+#cartItems {
+  display: flex;
+  flex-wrap: wrap;          /* allows wrapping to next line */
+  gap: 25px;
+  justify-content: center;  /* center cards */
+  margin: 40px auto;
+  max-width: 1200px;
+}
+
+/* Each cart item card */
+#cartItems .col {
+  flex: 0 0 45%;            /* two cards per row */
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+#cartItems .col:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Cart image */
+#cartItems .col img {
+  width: 180px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Cart text */
+#cartItems .col p {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Remove button alignment */
+#cartItems .col button {
+  align-self: flex-start;
+}
+

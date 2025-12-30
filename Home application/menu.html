@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Rooms</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="style.css" rel="stylesheet">
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Rooms</h1>
+  <nav>
+    <ul type="none">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Breakfast.html">BreakFast</a></li>
+      <li><a href="Lunch.html">Lunch</a></li>
+      <li><a href="Dinner.html">Dinner</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="room">
+
+    <h2>BreakFast</h2>
+    <div class="row">
+      <div class="col">
+        <img src="asserts/images/idli.jpeg">
+        <p>Idli & Sambar – Soft steamed idlis served with hot sambar and chutney.<br><strong>₹40</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+
+      <div class="col">
+        <img src="asserts/images/dosa.jpeg">
+        <p>Dosa – Crispy plain dosa with coconut chutney and sambar.<br><strong>₹50</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+
+      <div class="col">
+        <img src="asserts/images/poori.jpg">
+        <p>Poori & Curry – Fresh pooris with potato curry.<br><strong>₹60</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+
+      <div class="col">
+        <img src="asserts/images/umpa.jpeg">
+        <p>Upma – Healthy breakfast with vegetables and spices.<br><strong>₹35</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+    </div>
+
+
+
+    
+    <h2>Lunch</h2>
+    <div class="row">
+      <div class="col">
+        <img src="asserts/images/vegthali.jpeg">
+        <p>Veg Meals – Rice, sambar, curry, rasam, curd & papad.<br><strong>₹120</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+       <div class="col">
+        <img src="asserts/images/chickenbriyani.jpeg">
+        <p>Chicken Biryani – Aromatic rice with tender chicken pieces.<br><strong>₹180</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+         <img src="asserts/images/friedrice.jpeg">
+        <p>Fried Rice – Rice tossed with fresh vegetables.<br><strong>₹100</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+
+      <div class="col">
+       <img src="asserts/images/Dal&Rice.jpeg">
+        <p>Dal Rice – Comfort meal with steamed rice and dal.<br><strong>₹90</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+    </div>
+<br>
+<br>
+<h2>Dinner</h2>
+    <div class="row">
+      <div class="col">
+       <img src="asserts/images/chapati&vegcurry.jpeg">
+        <p>Chapati & Veg Curry – Soft chapatis with mixed veg curry.<br><strong>₹110</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+ <div class="col">
+        <img src="asserts/images/pannerbuttermasala.jpeg">
+        <p>Paneer Butter Masala – Creamy paneer gravy with naan.<br><strong>₹160</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+      <div class="col">
+        <img src="asserts/images/chickencurry&rotti.jpeg">
+        <p>Chicken Curry & Rotti – Spicy curry with steamed rotti.<br><strong>₹170</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+
+      <div class="col">
+        <img src="asserts/images/curdrice.jpeg">
+        <p>Curd Rice – Light and healthy dinner option.<br><strong>₹80</strong></p>
+        <button onclick="addToCart()" id="btn">Add to Cart</button>
+      </div>
+    </div>
+<br><br>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>© 2025 Home Application. All Rights Reserved.</p>
+  <p>Contact: +91 98765 43210 | Email: support@homeapplication.com</p>
+</footer>
+
+<script>
+/* IMAGE POPUP */
+document.querySelectorAll(".col img").forEach(img => {
+  img.addEventListener("click", () => {
+    const overlay = document.createElement("div");
+    overlay.style.position = "fixed";
+    overlay.style.top = "0";
+    overlay.style.left = "0";
+    overlay.style.width = "100%";
+    overlay.style.height = "100%";
+    overlay.style.background = "rgba(0,0,0,0.85)";
+    overlay.style.display = "flex";
+    overlay.style.alignItems = "center";
+    overlay.style.justifyContent = "center";
+    overlay.style.zIndex = "1000";
+    overlay.style.animation = "fadeIn 0.3s ease";
+
+    const bigImg = document.createElement("img");
+    bigImg.src = img.src;
+    bigImg.style.maxWidth = "90%";
+    bigImg.style.maxHeight = "90%";
+
+    overlay.appendChild(bigImg);
+    document.body.appendChild(overlay);
+
+    overlay.onclick = () => overlay.remove();
+  });
+});
+
+/* ADD TO CART */
+function addToCart() {
+  const button = document.activeElement;
+  const col = button.closest(".col");
+
+  const description = col.querySelector("p").childNodes[0].textContent.trim();
+  const price = parseInt(col.querySelector("strong").innerText.replace("₹", ""));
+  const image = col.querySelector("img").src;
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let item = cart.find(i => i.description === description);
+  if (item) {
+    item.quantity += 1;
+  } else {
+    cart.push({ description, price, image, quantity: 1 });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("Room added to cart 🛒");
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
